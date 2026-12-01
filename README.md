@@ -722,7 +722,7 @@ The same key removes the watermark from PNG and video exports in the [editor](ht
 
 ## 🙏 Credits
 
-Created by [Rebase](https://rebase.pro) with ❤️
+Created by [Corabase](https://corabase.dev) with ❤️
 
 
 

@@ -63,7 +63,7 @@ strings are answering a different question.
 
 ## Brand Commitments
 
-- Name: NEAT. Made by Rebase (rebase.pro). Source at github.com/FireCMSco/neat;
+- Name: NEAT. Made by Corabase (corabase.dev). Source at github.com/FireCMSco/neat;
   the npm package keeps its name, `@firecms/neat`.
 - Licence: MIT + Commons Clause. Free to use; an unobtrusive NEAT watermark is
   drawn on the canvas unless a licence key is set, which is a one-off €12.
