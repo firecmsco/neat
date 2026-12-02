@@ -19,8 +19,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
 const ORIGIN = "https://neat.corabase.dev";
-// The organisation that makes Neat, as rebase.pro declares it.
-const MAKER = { "@type": "Organization", "@id": "https://rebase.pro/#organization", name: "Rebase", url: "https://rebase.pro" };
+// The organisation that makes Neat, as corabase.dev declares it.
+const MAKER = { "@type": "Organization", "@id": "https://corabase.dev/#organization", name: "Corabase", url: "https://corabase.dev" };
 
 const require = createRequire(import.meta.url);
 
@@ -496,8 +496,8 @@ ${bodyHtml}
       <ul>
         <li><a href="https://github.com/FireCMSco/neat" rel="noopener">GitHub</a></li>
         <li><a href="https://www.npmjs.com/package/@firecms/neat" rel="noopener">npm</a></li>
-        <li><a href="https://rebase.pro" rel="noopener">Rebase</a></li>
-        <li><a href="mailto:hello@rebase.pro">hello@rebase.pro</a></li>
+        <li><a href="https://corabase.dev" rel="noopener">Corabase</a></li>
+        <li><a href="mailto:hello@corabase.dev">hello@corabase.dev</a></li>
       </ul>
     </div>
   </div>

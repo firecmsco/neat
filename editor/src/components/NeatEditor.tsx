@@ -2268,25 +2268,25 @@ export default function NeatEditor({ analytics }: NeatEditorProps) {
                         </div>
                         <div className="text-[11px] sm:text-xs opacity-50 hover:opacity-80 transition-opacity whitespace-nowrap">
                             <a
-                                href="https://rebase.pro"
+                                href="https://corabase.dev"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="hover:underline"
                                 style={{ color: uiOnDark ? "white" : "black" }}
                                 onClick={() => logEvent(analytics, 'click_rebase_link', { location: 'footer' })}
                             >
-                                <span className="xl:hidden">Rebase</span>
-                                <span className="hidden xl:inline">Made by Rebase</span>
+                                <span className="xl:hidden">Corabase</span>
+                                <span className="hidden xl:inline">Made by Corabase</span>
                             </a>
                         </div>
                         <div className="text-[11px] sm:text-xs opacity-50 hover:opacity-80 transition-opacity whitespace-nowrap">
                             <a
-                                href="mailto:hello@rebase.pro"
+                                href="mailto:hello@corabase.dev"
                                 className="hover:underline"
                                 style={{ color: uiOnDark ? "white" : "black" }}
                                 onClick={() => logEvent(analytics, 'click_email', { location: 'footer' })}
                             >
-                                hello@rebase.pro
+                                hello@corabase.dev
                             </a>
                         </div>
                     </div>

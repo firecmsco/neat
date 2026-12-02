@@ -576,4 +576,4 @@ Found a bug or have a feature request?
 
 ---
 
-**Made with ✨ by the Rebase team**
+**Made with ✨ by the Corabase team**
