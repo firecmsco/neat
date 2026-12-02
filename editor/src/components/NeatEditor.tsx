@@ -1488,7 +1488,7 @@ export default function NeatEditor({ analytics }: NeatEditorProps) {
 
         const stop = recordCanvasVideo(canvasRef.current, {
             durationMs: recordDuration * 1000,
-            filename: 'neat.rebase.pro',
+            filename: 'neat.corabase.dev',
             width,
             height,
             format: recordFormat,

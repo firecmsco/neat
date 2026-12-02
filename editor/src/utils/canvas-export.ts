@@ -45,7 +45,7 @@ export function recordCanvasVideo(
 ): () => void {
     const {
         durationMs = 5000,
-        filename = "neat.rebase.pro",
+        filename = "neat.corabase.dev",
         format,
         watermark = true,
         onProgress,

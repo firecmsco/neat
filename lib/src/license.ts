@@ -63,8 +63,9 @@ function base64urlToBytes(b64url: string): Uint8Array<ArrayBuffer> {
 }
 
 // The Neat editor, where buyers export their gradients as PNGs and videos. It
-// moved from neat.firecms.co, which now redirects here; both names stay accepted.
-const NEAT_EDITOR_HOSTNAMES = ["neat.rebase.pro", "neat.firecms.co"];
+// lives at neat.corabase.dev; it moved there from neat.rebase.pro, and before
+// that from neat.firecms.co. Both old names redirect and stay accepted.
+const NEAT_EDITOR_HOSTNAMES = ["neat.corabase.dev", "neat.rebase.pro", "neat.firecms.co"];
 
 /**
  * Checks whether the current hostname matches the licensed domain.

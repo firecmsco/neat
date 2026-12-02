@@ -18,7 +18,7 @@ import { createRequire } from "node:module";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
-const ORIGIN = "https://neat.rebase.pro";
+const ORIGIN = "https://neat.corabase.dev";
 // The organisation that makes Neat, as rebase.pro declares it.
 const MAKER = { "@type": "Organization", "@id": "https://rebase.pro/#organization", name: "Rebase", url: "https://rebase.pro" };
 

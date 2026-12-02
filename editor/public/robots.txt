@@ -2,7 +2,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://neat.rebase.pro/sitemap.xml
+Sitemap: https://neat.corabase.dev/sitemap.xml
 
 # Config reference for coding agents
-# https://neat.rebase.pro/llms.txt
+# https://neat.corabase.dev/llms.txt

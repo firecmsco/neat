@@ -3,7 +3,7 @@
     "private": true,
     "description": "Best animated background gradients for your website",
     "author": "FireCMS",
-    "homepage": "https://neat.rebase.pro",
+    "homepage": "https://neat.corabase.dev",
     "workspaces": [
         "lib",
         "editor"

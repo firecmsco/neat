@@ -40,7 +40,7 @@ strings are answering a different question.
 
 ## Operating Context
 
-- The editor at neat.rebase.pro is a single client-rendered URL: a full-viewport
+- The editor at neat.corabase.dev is a single client-rendered URL: a full-viewport
   WebGL canvas with floating chrome, a preset switcher, and a controls panel.
 - Static content pages (guides, a gallery, one page per preset) are generated at
   build time by `editor/scripts/build-seo-pages.mjs` and served by Firebase
