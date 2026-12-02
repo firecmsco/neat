@@ -20,9 +20,22 @@ const NEAT_PUBLIC_KEY_JWK: JsonWebKey = {
 };
 
 export interface LicensePayload {
+    /** The licensed domain. A key that covers several keeps the first here,
+     *  so a Neat build from before `domains` existed still accepts it there. */
     domain: string;
+    /** Every domain the key covers, `domain` included. Optional: older keys
+     *  name a single domain. */
+    domains?: string[];
     email: string;
     iat: number;
+}
+
+/** The domains a payload covers: `domains` when present, else `domain`. */
+function licensedDomains(payload: LicensePayload): string[] {
+    const listed = Array.isArray(payload.domains)
+        ? payload.domains.filter((d): d is string => typeof d === "string" && d.length > 0)
+        : [];
+    return listed.length > 0 ? listed : [payload.domain];
 }
 
 export interface LicenseResult {
@@ -134,10 +147,12 @@ export async function verifyLicenseKey(licenseKey: string): Promise<LicenseResul
         // Validate payload structure
         if (!payload.domain || typeof payload.domain !== "string") return { valid: false, reason: "Invalid payload: missing domain" };
 
-        // Check domain match
-        if (!isDomainMatch(payload.domain)) {
+        // Check domain match against every domain the key covers
+        const domains = licensedDomains(payload);
+        if (!domains.some(isDomainMatch)) {
             const hostname = typeof window !== "undefined" && window.location ? window.location.hostname : "unknown";
-            return { valid: false, reason: `Domain mismatch: key is for "${payload.domain}" but current hostname is "${hostname}"` };
+            const named = domains.map((d) => `"${d}"`).join(", ");
+            return { valid: false, reason: `Domain mismatch: key is for ${named} but current hostname is "${hostname}"` };
         }
 
         // Decode signature

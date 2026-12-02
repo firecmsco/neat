@@ -4,24 +4,27 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-function parseArgs(args: string[]): { domain: string; email: string } {
-  let domain: string | undefined;
+// --domain may be repeated. The first is the key's `domain`, which every Neat
+// release checks; the full list goes in `domains`, which releases from 1.1.2
+// check. A single --domain signs the same payload as before.
+function parseArgs(args: string[]): { domains: string[]; email: string } {
+  const domains: string[] = [];
   let email: string | undefined;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--domain" && args[i + 1]) {
-      domain = args[++i];
+      domains.push(args[++i]);
     } else if (args[i] === "--email" && args[i + 1]) {
       email = args[++i];
     }
   }
 
-  if (!domain || !email) {
-    console.error("Usage: npm run sign -- --domain example.com --email user@example.com");
+  if (domains.length === 0 || !email) {
+    console.error("Usage: npm run sign -- --domain example.com [--domain other.com] --email user@example.com");
     process.exit(1);
   }
 
-  return { domain, email };
+  return { domains, email };
 }
 
 function toBase64Url(buffer: ArrayBuffer): string {
@@ -34,7 +37,8 @@ function toBase64Url(buffer: ArrayBuffer): string {
 }
 
 async function main(): Promise<void> {
-  const { domain, email } = parseArgs(process.argv.slice(2));
+  const { domains, email } = parseArgs(process.argv.slice(2));
+  const domain = domains[0];
 
   // Read private key
   const privateKeyPath = join(__dirname, "private-key.jwk.json");
@@ -59,6 +63,7 @@ async function main(): Promise<void> {
   // Create payload
   const payload = {
     domain,
+    ...(domains.length > 1 ? { domains } : {}),
     email,
     iat: Math.floor(Date.now() / 1000),
   };
@@ -79,7 +84,7 @@ async function main(): Promise<void> {
   const licenseKey = `NEAT-${payloadB64}.${signatureB64}`;
 
   console.log("✅ License key generated!\n");
-  console.log(`   Domain: ${domain}`);
+  console.log(`   Domain: ${domains.join(", ")}`);
   console.log(`   Email:  ${email}`);
   console.log(`   Issued: ${new Date(payload.iat * 1000).toISOString()}\n`);
   console.log(licenseKey);
