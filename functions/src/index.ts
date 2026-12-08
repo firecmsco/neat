@@ -227,7 +227,7 @@ async function sendLicenseEmail(email: string, domain: string, licenseKey: strin
                 "Authorization": `Bearer ${apiKey}`,
             },
             body: JSON.stringify({
-                from: { email: "hello@rebase.pro", name: "NEAT by Corabase" },
+                from: { email: "hello@corabase.dev", name: "NEAT by Corabase" },
                 to: [{ email }],
                 subject: `Your NEAT license key for ${domain}`,
                 html,
