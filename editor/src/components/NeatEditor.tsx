@@ -25,6 +25,7 @@ import { forgetLicenseKey, loadLicenseKey, saveLicenseKey, verifyLicenseKey } fr
 import { isShowcaseMode, SHOWCASE_MODES, Showcase, ShowcaseMode } from "./showcase/Showcase";
 import { ContextSwitcher } from "./showcase/ContextSwitcher";
 import { GitHubStars } from "./GitHubStars";
+import { GuidesMenu } from "./GuidesMenu";
 
 /**
  * Null-safe wrapper around Firebase's logEvent.
@@ -2249,7 +2250,7 @@ export default function NeatEditor({ analytics }: NeatEditorProps) {
                     into one row that fits under the taller two-row toolbar. */}
                 {uiVisible && (
                     <div
-                        className="fixed z-10 text-left bottom-4 left-4 flex flex-row items-center gap-3 xl:flex-col xl:items-start xl:gap-1.5">
+                        className="fixed z-10 has-[details[open]]:z-30 text-left bottom-4 left-4 flex flex-row items-center gap-3 xl:flex-col xl:items-start xl:gap-1.5">
                         <GitHubStars
                             onDark={uiOnDark}
                             onClick={() => logEvent(analytics, 'click_github_link', { location: 'footer' })}
@@ -2266,6 +2267,10 @@ export default function NeatEditor({ analytics }: NeatEditorProps) {
                                 Gallery
                             </a>
                         </div>
+                        <GuidesMenu
+                            onDark={uiOnDark}
+                            onNavigate={(guide) => logEvent(analytics, 'click_guide_link', { location: 'footer', guide })}
+                        />
                         <div className="text-[11px] sm:text-xs opacity-50 hover:opacity-80 transition-opacity whitespace-nowrap">
                             <a
                                 href="https://corabase.dev"
@@ -2286,7 +2291,8 @@ export default function NeatEditor({ analytics }: NeatEditorProps) {
                                 style={{ color: uiOnDark ? "white" : "black" }}
                                 onClick={() => logEvent(analytics, 'click_email', { location: 'footer' })}
                             >
-                                hello@corabase.dev
+                                <span className="sm:hidden">Email</span>
+                                <span className="hidden sm:inline">hello@corabase.dev</span>
                             </a>
                         </div>
                     </div>
